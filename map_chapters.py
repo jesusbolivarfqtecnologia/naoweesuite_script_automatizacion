@@ -62,6 +62,13 @@ def fetch_get_chapters(uris: Dict[str, Any], *, token: Optional[str] = None, ext
         headers.update(extra_headers)
 
     resp = requests.get(url, headers=headers or None, timeout=30)
+    print("STATUS:", resp.status_code)
+    print("URL:", resp.url)
+    print("RESPUESTA:", resp.text[:2000])
+    print("HEADERS ENVIADOS:", {
+        k: "***" if k.lower() == "authorization" else v
+        for k, v in resp.request.headers.items()
+    })
     resp.raise_for_status()
     data = resp.json()
     if isinstance(data, list):
